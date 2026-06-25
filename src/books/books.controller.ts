@@ -1,4 +1,4 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
 import { IBook } from './books.types';
 import { BooksService } from './books.service';
 
@@ -12,4 +12,10 @@ export class BooksController {
         return this.booksService.findAllBooks();
     }
     
+    // check here ( | null) -> is in controller or service
+    @Get(':id')
+    getBookById(@Param('id', ParseIntPipe) id: number): Promise<IBook | null> {
+        return this.booksService.findOneBook(id)
+    }
+
 }
