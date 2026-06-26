@@ -12,10 +12,10 @@ export class BooksController {
         return this.booksService.findAllBooks();
     }
     
-    // check here ( | null) -> is in controller or service
+    // don't check here ( | null) -> go to service
     @Get(':id')
-    getBookById(@Param('id', ParseIntPipe) id: number): Promise<IBook | null> {
-        return this.booksService.findOneBook(id)
+    getBookById(@Param('id', ParseIntPipe) id: number): Promise<IBook> {
+        return this.booksService.findBookById2(id)
     }
 
 }
